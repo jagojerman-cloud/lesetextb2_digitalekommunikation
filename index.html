@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesetext – Digitale Kommunikation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+body{
+font-family:'Lora',serif;
+background:#cfe9f7;
+padding:40px;
+color:#1a2e3b;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1{
+font-family:'Playfair Display',serif;
+margin-bottom:10px;
+}
+
+.text p{
+line-height:1.8;
+margin-bottom:15px;
+}
+
+.question{
+margin-top:20px;
+padding:15px;
+border:1px solid #ddd;
+border-radius:10px;
+}
+
+button{
+margin-right:10px;
+padding:8px 18px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+background:#7ec8e3;
+color:white;
+font-weight:bold;
+}
+
+button:hover{
+opacity:0.85;
+}
+
+.correct{background:#2d7a4f;}
+.wrong{background:#b03030;}
+
+.feedback{
+margin-top:8px;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Digitale Kommunikation</h1>
+
+<div class="text">
+
+<p>Digitale Kommunikation spielt heute eine zentrale Rolle im Alltag vieler Menschen. 
+Durch Smartphones, soziale Netzwerke und Messenger-Dienste können wir jederzeit mit 
+Freunden, Familie oder Kollegen in Kontakt bleiben. Nachrichten werden innerhalb von 
+Sekunden um die ganze Welt geschickt.</p>
+
+<p>Diese Entwicklung hat viele Vorteile. Informationen können schnell verbreitet werden 
+und Menschen aus verschiedenen Ländern können leichter zusammenarbeiten. Besonders in 
+der Arbeitswelt ist digitale Kommunikation heute kaum noch wegzudenken.</p>
+
+<p>Gleichzeitig bringt sie aber auch Herausforderungen mit sich. Manche Menschen verbringen 
+zu viel Zeit online und vernachlässigen persönliche Gespräche. Außerdem können Missverständnisse 
+entstehen, weil man beim Schreiben keine Gestik oder Tonlage sieht.</p>
+
+<p>Trotz dieser Nachteile glauben viele Experten, dass digitale Kommunikation unsere 
+Gesellschaft langfristig positiv verändert. Entscheidend ist jedoch, bewusst und 
+verantwortungsvoll mit digitalen Medien umzugehen.</p>
+
+</div>
+
+<h2>Richtig oder Falsch?</h2>
+
+<div id="quiz"></div>
+
+<div id="result" style="margin-top:20px;font-weight:bold;"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+text:"Digitale Kommunikation ermöglicht es Menschen, schnell miteinander zu sprechen.",
+correct:true,
+explanation:"Im Text steht, dass Nachrichten innerhalb von Sekunden verschickt werden können."
+},
+
+{
+text:"Digitale Kommunikation ist nur im Privatleben wichtig.",
+correct:false,
+explanation:"Der Text sagt, dass sie besonders in der Arbeitswelt wichtig ist."
+},
+
+{
+text:"Durch digitale Kommunikation können Menschen aus verschiedenen Ländern zusammenarbeiten.",
+correct:true,
+explanation:"Der Text erwähnt internationale Zusammenarbeit."
+},
+
+{
+text:"Digitale Kommunikation verursacht niemals Missverständnisse.",
+correct:false,
+explanation:"Der Text erklärt, dass Missverständnisse entstehen können."
+},
+
+{
+text:"Manche Menschen verbringen zu viel Zeit online.",
+correct:true,
+explanation:"Das wird im dritten Absatz erwähnt."
+},
+
+{
+text:"Experten glauben, dass digitale Kommunikation ausschließlich negative Folgen hat.",
+correct:false,
+explanation:"Viele Experten glauben laut Text, dass sie langfristig positiv wirkt."
+}
+
+]
+
+let score=0
+let answered=0
+
+function buildQuiz(){
+
+const container=document.getElementById("quiz")
+
+questions.forEach((q,i)=>{
+
+const div=document.createElement("div")
+div.className="question"
+
+div.innerHTML=`
+<p><strong>${i+1}. ${q.text}</strong></p>
+<button onclick="answer(${i},true,this)">Richtig</button>
+<button onclick="answer(${i},false,this)">Falsch</button>
+<div class="feedback" id="f${i}"></div>
+`
+
+container.appendChild(div)
+
+})
+
+}
+
+function answer(i,user,btn){
+
+const q=questions[i]
+const fb=document.getElementById("f"+i)
+
+if(btn.parentElement.dataset.done)return
+btn.parentElement.dataset.done=true
+
+answered++
+
+if(user===q.correct){
+
+fb.innerHTML="✔ Richtig – "+q.explanation
+fb.style.color="green"
+score++
+
+}else{
+
+fb.innerHTML="✘ Falsch – "+q.explanation
+fb.style.color="red"
+
+}
+
+if(answered===questions.length){
+
+document.getElementById("result").innerHTML=
+"Ergebnis: "+score+" / "+questions.length
+
+}
+
+}
+
+buildQuiz()
+
+</script>
+
+</body>
+</html>
